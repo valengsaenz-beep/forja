@@ -1,0 +1,123 @@
+// Forja — Contenido a fondo (rutas: Excel, inglés e IA y automatización)
+window.FORJA_DEEP = Object.assign(window.FORJA_DEEP || {}, {
+  "xl-base-datos": {
+    global: "En todo el mundo, Excel y las hojas de cálculo siguen siendo la herramienta más usada en Recursos Humanos, incluso en empresas con sistemas grandes. El principio de «datos ordenados» (tidy data), descrito por Hadley Wickham en 2014, es la base de cualquier análisis: cada variable en una columna y cada registro en una fila. Una base limpia es lo que permite pasar después a Power BI, a un HRIS o a la IA.",
+    ejemplo: { t: "Limpiar una base que llegó desordenada", pasos: ["Quitar filas vacías y celdas combinadas.", "Unificar encabezados en una sola fila.", "Aplicar ESPACIOS y NOMPROPIO a los nombres.", "Convertir fechas de texto a fecha real (Datos > Texto en columnas).", "Quitar duplicados por cédula.", "Convertir en tabla (Ctrl + T) y agregar listas desplegables."] },
+    caso: { s: "Recibes de tres sedes la lista de personal en formatos distintos y debes entregar el headcount por área hoy.", q: "¿Cómo lo haces sin errores?", a: "Definir una plantilla única de columnas, pegar cada sede en ella con una columna «Sede», limpiar con ESPACIOS, unificar los nombres de áreas con validación de datos, quitar duplicados por cédula, convertir en tabla y hacer una tabla dinámica de headcount por área y sede." },
+    datos: [{ t: "El concepto de «tidy data» (datos ordenados) fue formalizado por Hadley Wickham en 2014.", src: "Journal of Statistical Software, 2014" }],
+  },
+  "xl-formulas": {
+    global: "Las fórmulas son el idioma común de los analistas en cualquier país. Microsoft 365 incorporó funciones dinámicas que cambian la forma de trabajar (FILTRAR, UNICOS, LET), y hoy Copilot puede sugerir fórmulas en lenguaje natural. Aun así, entender la lógica de CONTAR.SI.CONJUNTO, SI y las fechas sigue siendo indispensable para revisar que el resultado sea correcto.",
+    ejemplo: { t: "Calcular la antigüedad y la fecha de fin del periodo de prueba", pasos: ["Fecha de ingreso en E2: 15/01/2026.", "Antigüedad en meses: =SIFECHA(E2;HOY();\"m\").", "Fin aproximado del periodo de prueba (2 meses): =FECHA.MES(E2;2)-1.", "Alerta: =SI(FECHA.MES(E2;2)-1-HOY()<=15;\"Vence pronto\";\"\").", "Formato condicional rojo para las alertas.", "Resultado: una lista que avisa sola qué periodos de prueba vencen."] },
+    caso: { s: "Tu jefa necesita saber cuántas personas activas de cada área reciben auxilio de transporte.", q: "¿Qué fórmula usas?", a: "Una columna con =SI(G2<=2*$B$1;\"Sí\";\"No\") (con el salario mínimo en B1) y luego =CONTAR.SI.CONJUNTO(Área;\"Ventas\";Estado;\"Activo\";Auxilio;\"Sí\") para cada área, o una tabla dinámica con esos filtros." },
+    datos: [{ t: "Microsoft 365 incluye funciones de matrices dinámicas como FILTRAR, ORDENAR y UNICOS, que devuelven resultados en varias celdas.", src: "Microsoft" }],
+  },
+  "xl-busquedas": {
+    global: "BUSCARV fue durante décadas la función más usada por los analistas en el mundo. En 2019 Microsoft lanzó BUSCARX (XLOOKUP), que resuelve sus limitaciones. Saber cruzar información entre tablas es una de las habilidades más pedidas en ofertas de analista de Recursos Humanos y de nómina en cualquier país.",
+    ejemplo: { t: "Conciliar la planilla de aportes con la nómina", pasos: ["Tabla 1: nómina del mes (cédula, salario). Tabla 2: planilla PILA (cédula, IBC).", "En la nómina: =BUSCARX(A2;PILA[Cédula];PILA[IBC];\"No está\").", "Diferencia: =B2-C2.", "Filtrar «No está» y diferencias distintas de cero.", "Investigar cada caso: ingresos, retiros o errores.", "Corregir antes del pago y documentar."] },
+    caso: { s: "BUSCARV te devuelve #N/D para cédulas que sí existen en la otra tabla.", q: "¿Qué revisas?", a: "Que ambas cédulas tengan el mismo tipo (una puede ser texto y la otra número), espacios sobrantes (ESPACIOS), y que la columna de búsqueda sea la primera del rango. Solución rápida: convertir ambas a número o a texto, o usar BUSCARX." },
+    datos: [{ t: "Microsoft anunció la función XLOOKUP (BUSCARX en español) en 2019 como sucesora de BUSCARV.", src: "Microsoft" }],
+  },
+  "xl-dinamicas": {
+    global: "Las tablas dinámicas son la herramienta de análisis más usada en las empresas por su rapidez. El estándar global de reportes de personas va hacia tableros interactivos (Excel, Power BI, Looker Studio) con segmentaciones, en lugar de archivos estáticos. El principio de Edward Tufte, «mostrar los datos», sigue vigente: menos adornos y más claridad.",
+    ejemplo: { t: "Reporte de retiros por mes y motivo", pasos: ["Base de retiros con fecha y motivo.", "Insertar > Tabla dinámica.", "Fecha en filas, agrupada por meses.", "Motivo en columnas y cédula en valores (Cuenta).", "Gráfico de columnas apiladas.", "Título con conclusión: «El 60% de las renuncias de mayo fue por salario»."] },
+    caso: { s: "La gerencia quiere ver el costo de nómina por área y por mes, y poder filtrar por sede.", q: "¿Cómo lo armas?", a: "Una tabla dinámica con Área en filas, Mes en columnas, Suma de costo en valores, y una segmentación de Sede conectada. Un gráfico de líneas por área para la tendencia. Todo sobre una tabla de datos que se actualiza cada mes." },
+    datos: [{ t: "Edward Tufte, referente mundial de visualización de datos, propone maximizar la proporción de «tinta de datos» y eliminar adornos.", src: "Tufte, 1983" }],
+  },
+  "xl-tableros": {
+    global: "Power Query y Power BI se volvieron estándar para automatizar reportes en empresas de todos los tamaños. La norma ISO 30414 orienta qué indicadores de capital humano reportar. Un buen tablero de personas responde preguntas del negocio, se actualiza solo y protege los datos individuales.",
+    ejemplo: { t: "Automatizar el reporte mensual con Power Query", pasos: ["Guardar los archivos mensuales de nómina en una carpeta.", "Datos > Obtener datos > Desde carpeta.", "Combinar los archivos y limpiar columnas y tipos.", "Cargar a una tabla y crear las tablas dinámicas.", "Conectar segmentaciones y formato condicional.", "El mes siguiente: copiar el archivo nuevo y pulsar Actualizar todo."] },
+    caso: { s: "Cada mes gastas 2 días armando el reporte de indicadores a mano.", q: "¿Cómo lo automatizas y cuánto ahorras?", a: "Con Power Query sobre una carpeta de archivos y un tablero fijo de tablas dinámicas. El primer mes toma un día construirlo; desde el segundo, el reporte sale en minutos. Ahorro: unos 2 días al mes, 24 al año, que puedes dedicar a analizar y proponer." },
+    datos: [{ t: "Power Query está integrado en Excel y en Power BI, con el mismo lenguaje de transformación (M).", src: "Microsoft" }],
+  },
+  "en-a1-presentarte": {
+    global: "El inglés es el idioma más usado en los negocios internacionales, y el nivel se mide en el mundo con el Marco Común Europeo de Referencia (MCER), de A1 a C2. Para trabajar en empresas multinacionales de Recursos Humanos se suele pedir B2. La buena noticia: presentarte bien en inglés se logra en pocas semanas de práctica diaria.",
+    ejemplo: { t: "Tu presentación en 5 frases", pasos: ["Hello, I'm Valentina.", "I'm from Colombia.", "I work in Human Resources.", "I have experience in recruitment and onboarding.", "Nice to meet you!"] },
+    caso: { s: "En una videollamada con un equipo de otro país te piden: «Please, introduce yourself».", q: "¿Qué dices? Escríbelo en inglés.", a: "Hello everyone, I'm Valentina. I'm from Colombia and I work in People and Operations. I'm happy to be here. Nice to meet you!" },
+    datos: [{ t: "El Marco Común Europeo de Referencia para las Lenguas (MCER) define seis niveles: A1, A2, B1, B2, C1 y C2.", src: "Consejo de Europa" }],
+  },
+  "en-a1-numeros": {
+    global: "En inglés las fechas se escriben distinto según el país: en Estados Unidos es mes/día/año (11/20/2026) y en el Reino Unido día/mes/año (20/11/2026). En los números, el inglés usa coma para los miles y punto para los decimales: 1,750,905.50, al contrario que en Colombia. Estos detalles evitan errores graves en salarios y fechas de inicio.",
+    ejemplo: { t: "Decir un salario en inglés", pasos: ["En Colombia: $2.500.000.", "En inglés se escribe: COP 2,500,000.", "Se dice: two million five hundred thousand pesos.", "Un porcentaje: 15% = fifteen percent.", "Una fecha: March 5th, 2026 = March fifth, twenty twenty-six."] },
+    caso: { s: "Un correo de Estados Unidos dice «Start date: 03/04/2026».", q: "¿Cuándo empieza la persona?", a: "El 4 de marzo de 2026, porque en Estados Unidos el formato es mes/día/año. Para evitar confusiones, escribe el mes en letras: March 4, 2026." },
+    datos: [{ t: "Estados Unidos usa el formato de fecha mes/día/año, mientras el Reino Unido y la mayoría de países usan día/mes/año.", src: "Convenciones de formato" }],
+  },
+  "en-a2-presente": {
+    global: "El presente simple es el tiempo más usado para hablar de trabajo en inglés: tus funciones, tu rutina y lo que hace tu empresa. Los entrevistadores de cualquier país preguntan «What do you do?» o «What does your company do?», y se responde en presente simple.",
+    ejemplo: { t: "Describir tu cargo", pasos: ["I work as a People and Operations specialist.", "I manage recruitment and onboarding.", "I usually interview candidates on Tuesdays.", "My team handles payroll every month.", "Our company provides health services."] },
+    caso: { s: "En una entrevista te preguntan: «What do you do in your current job?»", q: "Responde con 3 frases en presente simple.", a: "I work in Human Resources. I manage recruitment processes and onboarding for new employees. I also prepare monthly reports with HR metrics." },
+    datos: [{ t: "Con he, she e it el verbo lleva -s en presente simple: she works, he manages.", src: "Gramática inglesa básica" }],
+  },
+  "en-a2-preguntas": {
+    global: "Saber preguntar es tan importante como saber responder: en reuniones internacionales, entrevistas y llamadas, pedir aclaraciones demuestra profesionalismo. Las frases «Could you repeat that, please?» y «What do you mean by…?» se usan todos los días en empresas de todo el mundo.",
+    ejemplo: { t: "Preguntas para una entrevista de selección", pasos: ["What do you do in your current role?", "Why do you want to work with us?", "How do you organize your work?", "When can you start?", "Do you have any questions for me?"] },
+    caso: { s: "En una llamada no entendiste una palabra técnica que dijo tu colega de otro país.", q: "¿Qué dices en inglés?", a: "Sorry, could you repeat that, please? What do you mean by [palabra]?" },
+    datos: [{ t: "En inglés, las preguntas con do/does mantienen el verbo en su forma base: Does she work…?", src: "Gramática inglesa básica" }],
+  },
+  "en-a2-pasado": {
+    global: "En las entrevistas en inglés de cualquier país, tu experiencia se cuenta en pasado simple y con resultados medibles. Los reclutadores internacionales buscan verbos de acción (led, managed, reduced, improved) y números. Es la base para el método STAR en inglés.",
+    ejemplo: { t: "Un logro del CV en inglés", pasos: ["En español: «Reduje el tiempo de contratación en un 30%».", "Verbo en pasado: reduced.", "Resultado: the time to hire.", "Número: by thirty percent.", "Frase final: I reduced the time to hire by 30%."] },
+    caso: { s: "Te piden: «Tell me about one of your achievements».", q: "Responde en 2 frases con pasado simple y un número.", a: "In my last job I managed 14 open positions at the same time. I reduced the time to hire by 30% by organizing the process by stages." },
+    datos: [{ t: "Los verbos irregulares más usados en entrevistas son: led, made, had, went, did, built, took.", src: "Gramática inglesa básica" }],
+  },
+  "en-vocabulario": {
+    global: "Recursos Humanos en el mundo usa muchas palabras en inglés incluso en países hispanohablantes: onboarding, headcount, payroll, turnover, HRBP. Dominarlas te permite leer informes globales (SHRM, CIPD, Gallup), usar sistemas internacionales y trabajar con equipos de otros países.",
+    ejemplo: { t: "Leer un indicador en inglés", pasos: ["Frase: «Voluntary turnover rose to 18% in Q2».", "Voluntary turnover: rotación voluntaria.", "Rose: subió (pasado de rise).", "Q2: segundo trimestre.", "Traducción: «La rotación voluntaria subió al 18% en el segundo trimestre»."] },
+    caso: { s: "Lees en un informe: «Time to fill increased while offer acceptance rate dropped».", q: "¿Qué significa y qué harías?", a: "El tiempo para cubrir vacantes aumentó y la tasa de aceptación de ofertas bajó. Revisaría si las ofertas son competitivas (salario, beneficios) y si el proceso es muy largo, porque los candidatos se están yendo a otras empresas." },
+    datos: [{ t: "SHRM y CIPD, dos de las asociaciones de Recursos Humanos más grandes del mundo, publican sus guías en inglés.", src: "SHRM · CIPD" }],
+  },
+  "en-experiencia": {
+    global: "La pregunta «Tell me about yourself» abre casi todas las entrevistas en inglés del mundo. Una buena respuesta dura entre 60 y 90 segundos y sigue una estructura: presente (qué haces hoy), pasado (logros) y futuro (por qué este cargo).",
+    ejemplo: { t: "Estructura presente-pasado-futuro", pasos: ["Present: I'm a People and Operations professional with experience in recruitment and onboarding.", "Past: In my last role, I reduced the time to hire by 30%.", "Past: I also automated the onboarding checklist.", "Future: Now I want to grow as an HR Business Partner in an international company.", "Close: That's why this role is a great fit for me."] },
+    caso: { s: "Tienes una entrevista mañana con una empresa de Estados Unidos.", q: "Escribe tu «Tell me about yourself» en 4 frases.", a: "I'm a People and Operations professional from Colombia. In my last role I managed recruitment and onboarding and reduced the time to hire by 30%. I love using data and automation to improve the employee experience. Now I'm looking for an international HR role where I can keep growing." },
+    datos: [{ t: "Una respuesta de presentación en entrevista suele durar entre 60 y 90 segundos.", src: "Prácticas de entrevista" }],
+  },
+  "en-entrevistar": {
+    global: "Las entrevistas conductuales en inglés son el estándar en empresas multinacionales. Muchas usan guías estructuradas como las de Google re:Work y evalúan con STAR. Como entrevistadora, tu inglés no tiene que ser perfecto: debe ser claro, amable y ordenado.",
+    ejemplo: { t: "Abrir, preguntar y cerrar", pasos: ["Opening: Thank you for joining us today. The interview will take about 40 minutes.", "Question: Tell me about a time when you had to manage several priorities.", "Follow-up: What exactly did you do? What was the result?", "Closing: Do you have any questions for me?", "Next steps: We will get back to you by Friday."] },
+    caso: { s: "Un candidato responde de forma muy general: «I'm good at teamwork».", q: "¿Qué repregunta haces en inglés?", a: "Could you give me a specific example? Tell me about a time when you worked in a team to solve a problem. What did you do, and what was the result?" },
+    datos: [{ t: "Google re:Work publica guías gratuitas de entrevistas estructuradas con preguntas y rúbricas.", src: "Google re:Work" }],
+  },
+  "en-correos": {
+    global: "En la comunicación de Recursos Humanos en inglés se valora la claridad: mensaje principal al inicio, frases cortas y tono amable. En países anglosajones los correos de rechazo a candidatos son una práctica de respeto y de marca empleadora. Las plantillas ayudan, pero siempre se personalizan.",
+    ejemplo: { t: "Correo de oferta en 5 partes", pasos: ["Subject: Job offer – People Analyst.", "Greeting: Dear Ana,", "Main message: We are pleased to offer you the position of People Analyst.", "Details: start date, salary and next steps.", "Closing: Please confirm your acceptance by Friday. Best regards."] },
+    caso: { s: "Debes avisar por correo a todo el equipo internacional que cambia la política de vacaciones.", q: "Escribe la primera frase y el cierre.", a: "Primera frase: «Dear team, we would like to inform you that our vacation policy will change starting on January 1st». Cierre: «If you have any questions, please contact the People team. Best regards»." },
+    datos: [{ t: "En correos profesionales en inglés, el mensaje principal suele ir en la primera o segunda frase.", src: "Buenas prácticas de comunicación" }],
+  },
+  "en-metricas-feedback": {
+    global: "Presentar indicadores en inglés es una habilidad clave para roles regionales y globales de Recursos Humanos. Los verbos de tendencia (increased, dropped, peaked) y el modelo SBI de retroalimentación, creado por el Center for Creative Leadership, se usan en empresas de todo el mundo.",
+    ejemplo: { t: "Presentar un indicador en 3 frases", pasos: ["What: Voluntary turnover rose to 18% this quarter.", "Why: Most exits came from the sales team because of workload.", "Recommendation: We recommend reviewing targets and hiring two more people."] },
+    caso: { s: "Tu jefe regional te pide en una llamada: «Can you walk us through the absenteeism numbers?»", q: "Responde en inglés con una tendencia y una causa.", a: "Sure. Absenteeism dropped from 5% to 3% this year. The main reason is the new wellness program and flexible hours." },
+    datos: [{ t: "El modelo SBI (Situation-Behavior-Impact) de retroalimentación fue desarrollado por el Center for Creative Leadership.", src: "Center for Creative Leadership" }],
+  },
+  "ia-fundamentos": {
+    global: "La IA generativa se adoptó en el trabajo más rápido que casi cualquier tecnología anterior. Los asistentes como Claude, Gemini y ChatGPT se usan para redactar, resumir y analizar. Organismos como la OCDE y la Unión Europea promueven una IA confiable: transparente, con supervisión humana y respetuosa de la privacidad.",
+    ejemplo: { t: "De un prompt débil a uno fuerte", pasos: ["Débil: «Hazme una descripción de cargo».", "Rol: Actúa como especialista en diseño de cargos.", "Contexto: empresa de salud en Colombia, 200 personas.", "Tarea: redacta la descripción del cargo de analista de nómina.", "Formato y criterios: en viñetas, máximo una página, lenguaje incluyente.", "Iterar: «Hazlo más corto y agrega 3 indicadores»."] },
+    caso: { s: "Una compañera pegó en una IA pública la base de salarios para «sacar un análisis rápido».", q: "¿Qué riesgo hay y qué propones?", a: "Riesgo de exponer datos personales y confidenciales sin autorización (Ley 1581 de 2012). Propongo usar solo herramientas aprobadas por la empresa, anonimizar o agregar los datos antes de analizarlos y tener una política de uso de IA." },
+    datos: [{ t: "La OCDE adoptó en 2019 sus Principios sobre IA, la primera norma intergubernamental sobre inteligencia artificial.", src: "OCDE" }],
+  },
+  "ia-prompts-rrhh": {
+    global: "En el mundo, Recursos Humanos usa la IA sobre todo para redactar avisos y descripciones, apoyar la selección, crear contenidos de formación, responder preguntas de colaboradores y analizar encuestas. Los informes de Microsoft y otras empresas muestran que la ganancia está en ahorrar tiempo en lo repetitivo, siempre con revisión humana.",
+    ejemplo: { t: "Analizar comentarios de una encuesta", pasos: ["Exportar los comentarios sin nombres ni datos personales.", "Prompt: «Agrupa estos comentarios en temas, con la frecuencia y 2 ejemplos de cada uno».", "Revisar una muestra de comentarios originales para verificar.", "Pedir: «¿Qué 3 acciones concretas propondrías?».", "Ajustar las propuestas con tu conocimiento de la empresa.", "Presentar los temas y el plan a la gerencia."] },
+    caso: { s: "La IA te entregó un aviso de empleo que pide «nativo digital, menor de 30 años».", q: "¿Qué haces?", a: "Corregirlo: la edad no es un requisito y «nativo digital» puede excluir por edad. Lo reescribo con habilidades concretas («manejo de herramientas digitales como Excel y Google Workspace») y agrego a mi plantilla de prompt la instrucción de usar lenguaje incluyente." },
+    datos: [{ t: "El Work Trend Index de Microsoft analiza cada año cómo se usa la IA en el trabajo.", src: "Microsoft" }],
+  },
+  "auto-procesos": {
+    global: "Antes de automatizar, las empresas líderes mapean y simplifican: metodologías como Lean (de Toyota) y Six Sigma enseñan a eliminar desperdicios. El SIPOC es una herramienta clásica de Six Sigma. La regla mundial es la misma: proceso claro primero, automatización después.",
+    ejemplo: { t: "Mapear el proceso de vacaciones", pasos: ["Proveedor: colaborador. Entrada: solicitud.", "Pasos actuales: formato en papel → firma del jefe → Gestión Humana digita → nómina liquida.", "Tiempos: 5 días en promedio, 2 de ellos esperando la firma.", "Desperdicios: papel, digitación doble, esperas.", "Mejora: formulario digital con aprobación por correo y registro automático.", "Línea base y meta: de 5 días a 1 día."] },
+    caso: { s: "Te piden automatizar la solicitud de certificados laborales, que hoy toma 3 días.", q: "¿Qué haces primero?", a: "Mapear el proceso actual con quienes lo hacen, identificar dónde se pierde el tiempo, simplificar (por ejemplo, una plantilla única con datos de la base) y medir la línea base. Después automatizar: formulario → generación del certificado → envío por correo, con control humano en casos especiales." },
+    datos: [{ t: "El SIPOC (Suppliers, Inputs, Process, Outputs, Customers) es una herramienta clásica de la metodología Six Sigma.", src: "Six Sigma" }],
+  },
+  "auto-sin-codigo": {
+    global: "Las plataformas sin código (no-code) como Zapier, Make, Power Automate y n8n permiten a personas no programadoras conectar aplicaciones. En Recursos Humanos se usan para onboarding, offboarding, recordatorios y reportes. La gobernanza es clave: inventario de automatizaciones, responsables, permisos y protección de datos.",
+    ejemplo: { t: "Flujo de fin de periodo de prueba", pasos: ["Disparador: cada día a las 8 a. m. revisa la base de personal.", "Condición: faltan 15 días para el fin del periodo de prueba.", "Acción 1: correo al líder con el formulario de evaluación.", "Acción 2: tarea para Gestión Humana con la fecha límite.", "Acción 3: si en 5 días no hay respuesta, recordatorio.", "Registro: la respuesta se guarda en la hoja de la persona."] },
+    caso: { s: "Una automatización de bienvenida envió correos a personas que no habían sido contratadas.", q: "¿Qué falló y cómo lo evitas?", a: "Faltó una condición de control (el estado «Contratado» confirmado) y pruebas con datos ficticios. Lo corrijo con condiciones claras, un paso de aprobación humana para el primer envío, pruebas antes de activar y un responsable que revise el historial de ejecuciones." },
+    datos: [{ t: "Herramientas como Zapier, Make, Power Automate y n8n funcionan con la lógica de disparador y acciones.", src: "Documentación de cada plataforma" }],
+  },
+  "ia-agentes-gobierno": {
+    global: "Los agentes de IA, que no solo responden sino que ejecutan tareas, están entrando a las empresas. La regulación pide supervisión humana: el Reglamento de IA de la UE exige vigilancia humana en sistemas de alto riesgo como los de empleo, y la OCDE pide transparencia y responsabilidad. Las empresas crean comités y políticas de IA para gobernar su uso.",
+    ejemplo: { t: "Diseñar un asistente de políticas", pasos: ["Fuentes: solo documentos oficiales actualizados (reglamento, políticas, preguntas frecuentes).", "Alcance: responde preguntas, no toma decisiones.", "Cita la fuente de cada respuesta.", "Siempre ofrece hablar con una persona.", "Revisión mensual de las preguntas sin respuesta.", "Aviso claro: «Estás hablando con un asistente de IA»."] },
+    caso: { s: "La gerencia quiere que un agente de IA apruebe o rechace solicitudes de vacaciones automáticamente.", q: "¿Lo recomiendas? ¿Con qué controles?", a: "Puede automatizar casos simples con reglas claras (saldo disponible, sin cruces en el equipo), pero con supervisión humana: el líder confirma, los casos especiales van a una persona y hay registro de cada decisión. Además se informa a los colaboradores cómo funciona." },
+    datos: [{ t: "El Reglamento de IA de la UE exige supervisión humana para los sistemas de IA de alto riesgo, entre ellos los usados en el empleo.", src: "Reglamento (UE) 2024/1689" }],
+  },
+});

@@ -1,0 +1,72 @@
+// Forja — Humor de los tutores: humor negro ligero + dichos paisas y costeños.
+// Regla de oro: el chiste acompaña, nunca reemplaza el contenido. Nada ofensivo hacia grupos de personas,
+// ni sobre tragedias reales, enfermedades graves o violencia. Se burla de la vida laboral, no de las personas.
+
+window.FORJA_HUMOR = {
+  regions: {
+    paisa: {
+      accent: "natural Colombian paisa accent from Medellín (Antioquia): warm, sing-song intonation, friendly and expressive",
+      hello: ["¡Quiubo pues! ¿Cómo está la más juiciosa del curso?", "¡Ave María, qué alegría verla! Hágale pues, que esto no se aprende solo.", "¡Eh, Ave María! Llegó la que sabe. Arranquemos antes de que me cobren la hora extra."],
+      right: ["¡Eso, berraca! Más clara que el agua.", "¡Uy, qué nivel! Ni mi abuela con la arepa le queda tan bien.", "¡Bien pueda, mija! Así es que es.", "¡Ave María, pues! Esa respuesta merece prima extralegal."],
+      wrong: ["¡Ay, qué pecao! Pero tranquila, que del error también se aprende... y del Excel con fórmulas rotas, más.", "Casi, mija. Y casi, como dicen en mi tierra, no es sí... pero vamos bien.", "Uy, por ahí no es. Pero no se me ponga triste, que aquí nadie se muere... bueno, de un quiz no."],
+      hint: ["No le dé papaya al examen: aquí va una pista.", "Le tiro una ayudita, que el que no pide pista no llega.", "Pilas pues, que la respuesta está más cerca de lo que cree."],
+      transition: ["Hágale pues, sigamos.", "Bueno, pa' adelante, que reversa no tiene esto.", "Sigamos, que el tiempo es oro y el oro está caro."],
+      bye: ["Bueno pues, me voy antes de que me cobren horas extra. ¡Nos pillamos!", "Listo, mija. Que Dios me la bendiga y el CST me la acompañe. ¡Chao pues!", "Me despido como paisa: con afecto, con arepa y sin deberle nada a nadie. ¡Nos vemos!"],
+    },
+    costeno: {
+      accent: "natural Colombian costeño accent from Barranquilla (Caribbean coast): cheerful, musical, relaxed and fast, with a playful tone",
+      hello: ["¡Ajá! ¿Y qué, lista pa' aprender, mi vale?", "¡Ombe, qué bueno verte! Siéntate, que hoy hay tema y hay brisa.", "¡Erda, llegaste! Arranquemos, que el calor no perdona y el tiempo tampoco."],
+      right: ["¡Erda, qué nivel! Así es que es.", "¡Eso, mi llave! Más precisa que reloj suizo en Barranquilla.", "¡Ajá, eso! Te luciste, vale.", "¡Ombe, qué berraquera! Eso merece un jugo de corozo."],
+      wrong: ["¡Ombe, casi! Pero tranquila, que aquí nadie se muere... bueno, de un quiz no.", "Eche, por ahí no era. Pero ajá, pa' eso estamos aprendiendo.", "Uy, mi vale, te fuiste por otro lado. Tranquila, que hasta el Magdalena se desvía."],
+      hint: ["Te tiro una pista, que el calor de la Costa también aprieta las neuronas.", "Ajá, te ayudo un poquito, que yo soy buena gente.", "Mira esta pista, que está más fácil que coger brisa en el malecón."],
+      transition: ["Ajá, sigamos con lo que sigue.", "Bueno, mi vale, pa' lante que pa' atrás asustan.", "Seguimos, que esto está sabroso."],
+      bye: ["Bueno, me voy a coger brisa. ¡No te me pierdas, ajá!", "Listo, mi vale. Nos vemos en la próxima, si el calor me deja.", "Me despido costeño: con alegría, sin afán y debiendo solo el café. ¡Chao pues!"],
+    },
+    english: {
+      accent: "friendly American English teacher who is learning Colombian Spanish and loves using Colombian slang (paisa and costeño) with a funny gringo accent",
+      hello: ["Hi! ¡Quiubo pues! I'm practicing my Colombian, ¿cómo voy?", "Hello! Or as I learned in Medellín: ¡Ave María, qué alegría!", "Hi there! Ready? ¡Hágale pues! Did I say it right?"],
+      right: ["Great job! O como dicen aquí: ¡berraca!", "Excellent! ¡Erda, qué nivel!", "Perfect! You're on fire... like Barranquilla at noon."],
+      wrong: ["Oops, not quite! But hey, at least you didn't say 'I am agree'.", "Almost! Tranquila, nobody dies from a quiz... I hope.", "Not this time. ¡Qué pecao! But mistakes are how we learn."],
+      hint: ["Here's a little hint. ¡Pilas pues!", "Let me help you a little bit. Ajá, look at this.", "A small hint, because I'm a nice teacher... most days."],
+      transition: ["Okay, let's keep going. ¡Hágale pues!", "Next one. ¡Ajá!", "Moving on, mi vale."],
+      bye: ["See you next time! O como me enseñaron: ¡nos pillamos!", "Bye! Go practice... and drink some tinto for me.", "Great class! ¡Chao pues! Did I sound paisa?"],
+    },
+  },
+  // Región y personalidad de cada tutor
+  teachers: {
+    laboral: { region: "paisa", style: "abogada paisa con humor negro jurídico: se burla de las demandas, los artículos y las indemnizaciones" },
+    reclutamiento: { region: "paisa", style: "reclutadora paisa que se burla de las hojas de vida exageradas y de los candidatos «perfectos»" },
+    automatizacion: { region: "paisa", style: "ingeniero paisa nerd que hace chistes de Excel, robots y procesos que se rompen" },
+    logistica: { region: "paisa", style: "gerente de logística paisa práctica, con humor sobre pedidos, trancones y bodegas" },
+    onboarding: { region: "costeno", style: "experto costeño en experiencia del empleado, alegre y relajado, con humor sobre el primer día de trabajo" },
+    crm: { region: "costeno", style: "costeña de relaciones con inversionistas, con humor sobre reuniones, presentaciones y la plata" },
+    operaciones: { region: "costeno", style: "veterano costeño de tiendas, con humor de la vieja escuela sobre inventarios y clientes" },
+    ingles: { region: "english", style: "profesora estadounidense que está aprendiendo dichos colombianos y los usa con mucha gracia" },
+  },
+  // Chistes por tema (se eligen según el dibujo del tema: money, clock, scale…)
+  topics: {
+    money: ["La prima se paga en junio y en diciembre; el resto del año uno vive de fe y de arepa.", "Si pagas la liquidación tarde, el artículo 65 te cobra un día de salario por cada día. Ese sí no perdona: es más puntual que la cuota del carro.", "El auxilio de transporte no entra en vacaciones porque, que yo sepa, nadie coge bus para ir a descansar al sofá."],
+    clock: ["La jornada bajó a 42 horas; las reuniones que pudieron ser un correo, en cambio, siguen igual de eternas.", "Hora extra nocturna: 75% de recargo. El sueño perdido, ese sí no lo paga nadie.", "El que trabaja de domingo a domingo no es comprometido: es candidato a incapacidad."],
+    scale: ["En derecho laboral, lo que no está escrito no existe; y el que no hace debido proceso termina pagando hasta el tinto del abogado.", "Despedir sin justa causa sale más caro que un divorcio: hasta la licuadora se negocia.", "El juez laboral no lee intenciones, lee pruebas. Y las intenciones, por bonitas que sean, no pagan indemnizaciones."],
+    shield: ["En seguridad y salud en el trabajo, el que dice «eso nunca pasa» es el protagonista del próximo reporte de accidente.", "La ARL se afilia antes de empezar, no después del susto: los sustos no tienen efecto retroactivo.", "El casco no es un accesorio de moda, pero a la cabeza le queda divino."],
+    search: ["Contratar por intuición es como comprar aguacate sin tocarlo: a veces sale bueno, casi siempre sale negro por dentro.", "El candidato perfecto existe: vive con el unicornio y aspira al salario mínimo.", "Hoja de vida con «manejo avanzado de Excel» y no sabe qué es BUSCARV: el clásico de los clásicos."],
+    people: ["Gestión Humana: el área que todos ignoran hasta que les llega la liquidación.", "Un buen jefe se nota; un mal jefe también, pero en la rotación.", "La gente no renuncia a la empresa, renuncia al jefe... y al trancón para llegar."],
+    chart: ["Los datos no mienten, pero un Excel con celdas combinadas sí te puede arruinar la vida.", "Un indicador sin meta es como un GPS sin destino: te dice dónde estás, pero igual vas perdida.", "Si la rotación está en 40%, no es rotación: es una puerta giratoria."],
+    grid: ["BUSCARV sin FALSO es como pedir un domicilio sin dirección: algo llega, pero no es lo tuyo.", "Una celda combinada en una base de datos es un pecado que no se perdona ni en Semana Santa.", "Si no organizas la base de datos, vas a quedar más perdida que el hijo de Lindbergh."],
+    chat: ["En inglés, «I am agree» es el error que más carreras ha cobrado... bueno, casi.", "Hablar inglés es como bailar salsa: al principio pisas a todo el mundo, después fluye.", "El inglés se aprende hablando; callada no se aprende ni a pedir un tinto."],
+    bulb: ["La IA es como ese primo que habla con toda la seguridad del mundo y no sabe nada: revísala siempre.", "La IA no te va a quitar el trabajo; te lo va a quitar alguien que sepa usar la IA. Así que pilas.", "Una IA sin supervisión humana es como un practicante con acceso a la nómina: qué miedo."],
+    flow: ["Automatizar un mal proceso es como ponerle turbo a un carro sin frenos: llegas más rápido... al hueco.", "Un proceso sin dueño es como un perro de todos: nadie lo saca a pasear.", "Si tu proceso tiene siete firmas, no es un proceso: es una peregrinación."],
+    doc: ["Un contrato verbal es como un «ahí nos vemos»: suena bonito, pero no garantiza nada.", "Lo que no está en el papel, en el juzgado no existe. Así de simple, así de triste.", "Firmar sin leer es el deporte nacional; perder la demanda, la consecuencia."],
+    calendar: ["El periodo de prueba dura máximo dos meses; el que te dijo que eran seis te estaba poniendo a prueba a ti.", "Las vacaciones acumuladas son como las promesas de año nuevo: se van sumando y nadie las cumple.", "Fecha límite que no está en el calendario, fecha que se convierte en multa."],
+    target: ["Un objetivo sin número es un propósito de año nuevo: lindo, motivador y abandonado en febrero.", "Si todos en el equipo tienen 5 sobre 5, o tienes la Selección Colombia o estás evaluando mal.", "El feedback una vez al año es como ir al médico solo en diciembre: ya para qué."],
+    book: ["Capacitar y no medir es como hacer dieta sin pesa: uno se siente divino hasta que el pantalón dice otra cosa.", "El 70% se aprende haciendo; el otro 30%, viendo al que hizo mal.", "Un curso de liderazgo no arregla a un mal jefe, pero por lo menos le da certificado."],
+    heart: ["Medir el clima y no hacer nada es como preguntarle a alguien qué le pasa y seguir viendo el partido.", "El salario emocional es lindo, pero el arriendo se paga con el otro.", "Un eNPS negativo es la forma educada en que el equipo dice «auxilio»."],
+    check: ["Onboarding sin computador el primer día: la forma más rápida de que alguien se arrepienta antes del almuerzo.", "El primer día de trabajo se recuerda toda la vida, como el primer trancón en la autopista.", "Un checklist bien hecho salva más empleos que muchos discursos."],
+    funnel: ["El embudo de selección es como la fila del banco: entran cien y al final solo uno sale feliz.", "Si tu embudo pierde a todos en la prueba técnica, la prueba no filtra: espanta.", "Cien aplicaciones y un contratado: el amor y el reclutamiento se parecen bastante."],
+    mail: ["Un correo de rechazo a tiempo vale más que un «te llamamos» que nunca llega.", "«Según mi correo anterior» es la forma corporativa de decir «no me leíste».", "Correo sin asunto: el equivalente digital a tocar la puerta y salir corriendo."],
+    news: ["Las normas cambian más rápido que el precio del dólar; por eso aquí revisamos novedades.", "En Recursos Humanos el que no se actualiza termina liquidando con la ley del año pasado... y pagando la del presente."],
+    globe: ["En otros países también sufren con la nómina; mal de muchos, consuelo de Recursos Humanos.", "El mundo entero tiene leyes laborales distintas; lo único universal es el jefe que escribe a las once de la noche."],
+    star: ["Aprender esto no te hace millonaria, pero sí te salva de una demanda, que es casi lo mismo.", "Quien domina estos temas no le teme ni a la UGPP... bueno, un poquito sí."],
+    news2: [],
+  },
+};
